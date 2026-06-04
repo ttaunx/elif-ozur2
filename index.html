@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elif'e Özür</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ffd6e7,#ffeef5);
+    font-family:Arial,sans-serif;
+}
+
+.container{
+    text-align:center;
+    animation:fadeIn 1.2s ease;
+    z-index:2;
+}
+
+h1{
+    color:#ff4f8b;
+    margin-bottom:15px;
+    font-size:2.3rem;
+}
+
+p{
+    color:#666;
+    margin-bottom:30px;
+    font-size:1.1rem;
+}
+
+button{
+    border:none;
+    border-radius:15px;
+    padding:15px 30px;
+    font-size:20px;
+    cursor:pointer;
+    margin:10px;
+    transition:0.3s;
+}
+
+#yes{
+    background:#ff4f8b;
+    color:white;
+}
+
+#yes:hover{
+    transform:scale(1.08);
+}
+
+#no{
+    background:white;
+    color:#ff4f8b;
+}
+
+.heart{
+    position:absolute;
+    font-size:20px;
+    animation:floatUp linear infinite;
+    opacity:.5;
+}
+
+@keyframes floatUp{
+    from{
+        transform:translateY(100vh);
+    }
+    to{
+        transform:translateY(-120px);
+    }
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.success{
+    animation:fadeIn .8s ease;
+}
+
+.success h1{
+    font-size:4rem;
+}
+
+.success p{
+    font-size:1.5rem;
+}
+
+.confetti{
+    position:absolute;
+    width:10px;
+    height:10px;
+    animation:fall 3s linear forwards;
+}
+
+@keyframes fall{
+    from{
+        transform:translateY(-50px) rotate(0deg);
+    }
+    to{
+        transform:translateY(110vh) rotate(720deg);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="content">
+    <h1>Bence Barışmalıyız ☺️</h1>
+    <p>Uzatma işte cimcime💝</p>
+
+    <button id="yes">Evet ❤️</button>
+    <button id="no">Hayır 💔</button>
+</div>
+
+<script>
+
+for(let i=0;i<25;i++){
+    let heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤️";
+
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.animationDuration=(5+Math.random()*5)+"s";
+    heart.style.fontSize=(15+Math.random()*25)+"px";
+
+    document.body.appendChild(heart);
+}
+
+const yesBtn=document.getElementById("yes");
+const noBtn=document.getElementById("no");
+
+let size=20;
+
+noBtn.addEventListener("mouseover",()=>{
+
+    const x=Math.random()*(window.innerWidth-120);
+    const y=Math.random()*(window.innerHeight-70);
+
+    noBtn.style.position="absolute";
+    noBtn.style.left=x+"px";
+    noBtn.style.top=y+"px";
+
+    size+=8;
+    yesBtn.style.fontSize=size+"px";
+});
+
+yesBtn.addEventListener("click",()=>{
+
+    document.getElementById("content").innerHTML=`
+    <div class="success">
+        <h1>Karizmama dayanamadın yine😎</h1>
+        <p>Affedeceğini biliyodum zaten❤️</p>
+    </div>
+    `;
+
+    for(let i=0;i<150;i++){
+
+        let conf=document.createElement("div");
+        conf.className="confetti";
+
+        conf.style.left=Math.random()*100+"vw";
+        conf.style.top="-20px";
+
+        const colors=[
+            "#ff4f8b",
+            "#ffd700",
+            "#00d4ff",
+            "#7dff7d",
+            "#ff8c42"
+        ];
+
+        conf.style.background=
+        colors[Math.floor(Math.random()*colors.length)];
+
+        conf.style.animationDuration=
+        (2+Math.random()*2)+"s";
+
+        document.body.appendChild(conf);
+    }
+});
+
+</script>
+
+</body>
+</html>
